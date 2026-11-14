@@ -15,6 +15,7 @@ import {
 import { toast } from "sonner";
 import { CheckCircle2, Building2, Briefcase, MapPin, Phone, FileText } from "lucide-react";
 import { submitEmployerJob } from "@/lib/employerJobs";
+import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 import Seo from "@/components/seo/Seo";
 import FaqSection from "@/components/seo/FaqSection";
 import { POST_JOB_FAQS } from "@/lib/siteConfig";
@@ -46,7 +47,7 @@ const PostJob = () => {
     return String(Math.min(parsed, 99));
   };
 
-  const sanitizePhone = (value: string) => value.replace(/\D/g, "").slice(0, 10);
+  const sanitizePhone = sanitizeMobile;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,8 +71,8 @@ const PostJob = () => {
       return;
     }
 
-    if (form.interviewContact.length !== 10) {
-      toast.error("Interview contact must be 10 digits");
+    if (!isValidMobile(form.interviewContact)) {
+      toast.error("Interview contact: " + MOBILE_ERROR);
       return;
     }
 

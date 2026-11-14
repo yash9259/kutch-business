@@ -58,7 +58,7 @@ const SystemSettings = () => {
             </div>
             <div>
               <Label>Support Contact</Label>
-              <Input className="mt-1.5" defaultValue="8780254591" />
+              <Input className="mt-1.5" defaultValue="8780254591" inputMode="numeric" maxLength={10} onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); }} />
             </div>
             <Button onClick={() => toast.success("Website settings saved")}>Save</Button>
           </CardContent>

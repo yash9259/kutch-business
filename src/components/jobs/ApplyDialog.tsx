@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
 import { applyToJobAsGuest, normalizeIndianPhone } from "@/lib/candidateDashboard";
+import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 import { buildApplicationWhatsAppText, buildEmployerWhatsAppLink } from "@/lib/whatsapp";
 
 export interface ApplyTarget {
@@ -78,14 +79,14 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
       toast.error("Please enter your full name");
       return;
     }
-    if (normalizeIndianPhone(form.phone).length !== 10) {
-      toast.error("Please enter a valid 10-digit mobile number");
+    if (!isValidMobile(form.phone)) {
+      toast.error(MOBILE_ERROR);
       return;
     }
 
     try {
       setIsSubmitting(true);
-      await applyToJobAsGuest({
+      const { resumeUrl } = await applyToJobAsGuest({
         jobId: job.id,
         jobPosition: job.position,
         companyName: job.companyName,
@@ -109,6 +110,7 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
           city: form.city.trim(),
           message: form.message.trim(),
           resumeName: resume?.name,
+          resumeUrl,
         }),
       );
       setEmployerLink(link);
@@ -174,10 +176,10 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
                   id="apply-phone"
                   className="mt-1.5"
                   inputMode="numeric"
-                  maxLength={13}
+                  maxLength={10}
                   placeholder="10-digit mobile number"
                   value={form.phone}
-                  onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                  onChange={(e) => setForm((f) => ({ ...f, phone: sanitizeMobile(e.target.value) }))}
                   autoComplete="tel"
                 />
               </div>

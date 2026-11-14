@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { Pencil, Save, Users, UserCheck } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 import { getCandidateReferences, upsertCandidateReferences } from "@/lib/candidateDashboard";
 
 const DashboardReferences = () => {
@@ -41,6 +42,15 @@ const DashboardReferences = () => {
 
   const handleSave = async () => {
     if (!user?.id) {
+      return;
+    }
+
+    if (form.familyContact && !isValidMobile(form.familyContact)) {
+      toast.error("Family contact: " + MOBILE_ERROR);
+      return;
+    }
+    if (form.friendContact && !isValidMobile(form.friendContact)) {
+      toast.error("Friend contact: " + MOBILE_ERROR);
       return;
     }
 
@@ -105,7 +115,9 @@ const DashboardReferences = () => {
               <Label className="text-xs text-muted-foreground">Contact Number</Label>
               <Input
                 value={form.familyContact}
-                onChange={(e) => setForm({ ...form, familyContact: e.target.value })}
+                onChange={(e) => setForm({ ...form, familyContact: sanitizeMobile(e.target.value) })}
+                inputMode="numeric"
+                maxLength={10}
                 disabled={!editing || isLoading}
                 className="mt-1.5 h-11"
               />
@@ -147,7 +159,9 @@ const DashboardReferences = () => {
               <Label className="text-xs text-muted-foreground">Contact Number</Label>
               <Input
                 value={form.friendContact}
-                onChange={(e) => setForm({ ...form, friendContact: e.target.value })}
+                onChange={(e) => setForm({ ...form, friendContact: sanitizeMobile(e.target.value) })}
+                inputMode="numeric"
+                maxLength={10}
                 disabled={!editing || isLoading}
                 className="mt-1.5 h-11"
               />

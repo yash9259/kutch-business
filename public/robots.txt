@@ -7,6 +7,7 @@ Disallow: /admin
 Disallow: /dashboard
 Disallow: /login
 Disallow: /reset-password
+Disallow: /r/
 
 # AI / answer-engine crawlers (explicitly welcome for AEO / AIO visibility)
 User-agent: GPTBot

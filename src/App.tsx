@@ -35,6 +35,7 @@ import ApplicationsManagement from "./pages/admin/ApplicationsManagement";
 import NotificationsSystem from "./pages/admin/NotificationsSystem";
 import SystemSettings from "./pages/admin/SystemSettings";
 import NotFound from "./pages/NotFound";
+import ResumeViewer from "./pages/ResumeViewer";
 import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
 
 const queryClient = new QueryClient();
@@ -76,6 +77,7 @@ const App = () => {
             )}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/post-job" element={<PostJob />} />
+            <Route path="/r/:file" element={<ResumeViewer />} />
 
             {!CANDIDATE_ACCOUNTS_ENABLED && <Route path="/dashboard/*" element={<Navigate to="/" replace />} />}
             {CANDIDATE_ACCOUNTS_ENABLED && <Route element={<RequireCandidateAuth />}>

@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { Pencil, Save } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 import { getCandidateProfile, updateCandidateProfile, type CandidateProfileForm } from "@/lib/candidateDashboard";
 
 const DashboardProfile = () => {
@@ -52,6 +53,15 @@ const DashboardProfile = () => {
 
   const handleSave = async () => {
     if (!user?.id) {
+      return;
+    }
+
+    if (!isValidMobile(form.mobile)) {
+      toast.error("Mobile number: " + MOBILE_ERROR);
+      return;
+    }
+    if (form.fatherMobile && !isValidMobile(form.fatherMobile)) {
+      toast.error("Father's mobile: " + MOBILE_ERROR);
       return;
     }
 
@@ -104,11 +114,11 @@ const DashboardProfile = () => {
           </div>
           <div>
             <Label className="text-xs text-muted-foreground">Mobile Number</Label>
-            <Input value={form.mobile} onChange={(e) => update("mobile", e.target.value)} disabled={!editing} className="mt-1.5 h-11" />
+            <Input value={form.mobile} onChange={(e) => update("mobile", sanitizeMobile(e.target.value))} inputMode="numeric" maxLength={10} disabled={!editing} className="mt-1.5 h-11" />
           </div>
           <div>
             <Label className="text-xs text-muted-foreground">Father's Mobile</Label>
-            <Input value={form.fatherMobile} onChange={(e) => update("fatherMobile", e.target.value)} disabled={!editing} className="mt-1.5 h-11" />
+            <Input value={form.fatherMobile} onChange={(e) => update("fatherMobile", sanitizeMobile(e.target.value))} inputMode="numeric" maxLength={10} disabled={!editing} className="mt-1.5 h-11" />
           </div>
           <div>
             <Label className="text-xs text-muted-foreground">Gender</Label>

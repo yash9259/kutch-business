@@ -223,7 +223,7 @@ const renderPage = (template, { path: p, title, description, jsonLd = [], body, 
   const ld = jsonLd.map((o) => `    <script type="application/ld+json" data-seo-jsonld="true">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
   if (ld) html = html.replace("</head>", `${ld}\n  </head>`);
 
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>(?=\s*<noscript>)/, `<div id="root">${body}</div>`);
+  html = html.replace(/<div id="root"[^>]*>[\s\S]*?<\/div>(?=\s*<noscript>)/, `<div id="root" class="prerender">${body}</div>`);
   return html;
 };
 

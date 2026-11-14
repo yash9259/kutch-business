@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { buildJobWhatsAppText, buildWhatsAppLink } from "@/lib/whatsapp";
+import { isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 
 export interface EmployerJobSubmissionInput {
   companyName: string;
@@ -86,6 +87,10 @@ export const submitEmployerJob = async (
 
   if (!input.interviewContact?.trim()) {
     throw new Error("Interview contact is required");
+  }
+
+  if (!isValidMobile(input.interviewContact.trim())) {
+    throw new Error("Interview contact: " + MOBILE_ERROR);
   }
 
   const vacancyParsed = Number.parseInt(input.vacancy, 10);

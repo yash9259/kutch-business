@@ -57,6 +57,7 @@ export interface ApplicationWhatsAppDetails {
   city?: string;
   message?: string;
   resumeName?: string | null;
+  resumeUrl?: string | null;
 }
 
 /** Message the candidate sends to the job provider after applying. */
@@ -70,7 +71,8 @@ export const buildApplicationWhatsAppText = (d: ApplicationWhatsAppDetails): str
     `*Email:* ${v(d.email)}`,
     `*City:* ${v(d.city)}`,
     `*Message:* ${v(d.message, "-")}`,
-    d.resumeName ? `*Resume:* ${d.resumeName} (uploaded on Kutch Business)` : "",
+    d.resumeName ? `*Resume:* ${d.resumeName}` : "",
+    d.resumeUrl ? `*View resume:* ${d.resumeUrl}` : "",
     d.jobId ? `\nJob ID: ${d.jobId}` : "",
   ]
     .filter((line, i, arr) => !(line === "" && arr[i - 1] === ""))

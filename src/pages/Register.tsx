@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { sanitizeMobile, isValidMobile } from "@/lib/phone";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -47,7 +48,7 @@ const languageOptions = [
 
 const passwordRule = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/;
 
-const digitsOnly = (value: string) => value.replace(/\D/g, "").slice(0, 10);
+const digitsOnly = sanitizeMobile;
 
 const formatDobInput = (value: string) => {
   const digits = value.replace(/\D/g, "").slice(0, 8);
@@ -198,13 +199,13 @@ const Register = () => {
       return false;
     }
 
-    if (formData.mobile.length !== 10) {
-      toast.error("Mobile number must be exactly 10 digits");
+    if (!isValidMobile(formData.mobile)) {
+      toast.error("Mobile number must be exactly 10 digits and start with 6, 7, 8 or 9");
       return false;
     }
 
-    if (formData.fatherMobile.length !== 10) {
-      toast.error("Father's mobile number must be exactly 10 digits");
+    if (!isValidMobile(formData.fatherMobile)) {
+      toast.error("Father's mobile number must be exactly 10 digits and start with 6, 7, 8 or 9");
       return false;
     }
 
@@ -233,12 +234,12 @@ const Register = () => {
       return false;
     }
 
-    if (!formData.familyRefName || formData.familyRefContact.length !== 10) {
+    if (!formData.familyRefName || !isValidMobile(formData.familyRefContact)) {
       toast.error("Family reference name and 10-digit contact are required");
       return false;
     }
 
-    if (!formData.friendRefName || formData.friendRefContact.length !== 10) {
+    if (!formData.friendRefName || !isValidMobile(formData.friendRefContact)) {
       toast.error("Friend reference name and 10-digit contact are required");
       return false;
     }

@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { SITE } from "@/lib/siteConfig";
 import { sendCandidateApplicationStatusEmail } from "@/lib/employerJobs";
 import type { CandidateProfile as RegistrationCandidateProfile } from "@/lib/candidateAuth";
 import type { EducationEntry, ExperienceEntry, Job as MockJob } from "@/lib/mockData";
@@ -892,23 +893,28 @@ export const normalizeIndianPhone = (value: string) => {
 
 // Apply without an account: name + phone only, resume optional.
 // Stored in the same job_applications table, so admin totals include these too.
-export const applyToJobAsGuest = async (input: GuestApplicationInput) => {
+export const applyToJobAsGuest = async (input: GuestApplicationInput): Promise<{ resumeUrl: string | null }> => {
   const name = input.name.trim();
   const phone = normalizeIndianPhone(input.phone);
 
   if (name.length < 2) {
     throw new Error("Please enter your full name");
   }
-  if (!/^[0-9]{10}$/.test(phone)) {
-    throw new Error("Please enter a valid 10-digit mobile number");
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    throw new Error("Enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9)");
   }
 
   let resumePath: string | null = null;
   let resumeName: string | null = null;
+  let resumeUrl: string | null = null;
 
   if (input.resume) {
-    const randomPart = Math.random().toString(36).slice(2, 8);
-    resumePath = `guest/${Date.now()}-${randomPart}-${sanitizeFileName(input.resume.name)}`;
+    // Short random code (16 chars) keeps the share link short but still unguessable.
+    const alphabet = "abcdefghijkmnpqrstuvwxyz23456789";
+    const randomCode = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => alphabet[n % alphabet.length]).join("");
+    const extension = (input.resume.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "") || "pdf";
+    const fileKey = `${randomCode}.${extension}`;
+    resumePath = `guest/${fileKey}`;
     resumeName = input.resume.name;
 
     const { error: uploadError } = await supabase.storage
@@ -918,6 +924,9 @@ export const applyToJobAsGuest = async (input: GuestApplicationInput) => {
     if (uploadError) {
       throw new Error(`Resume upload failed: ${uploadError.message}`);
     }
+
+    // Short kutchbusiness.com link that redirects to the stored file (needs the bucket to be public, see PUBLIC_RESUME_LINKS.sql).
+    resumeUrl = `${SITE.url}/r/${fileKey}`;
   }
 
   const email = input.email?.trim().toLowerCase() || null;
@@ -955,6 +964,8 @@ export const applyToJobAsGuest = async (input: GuestApplicationInput) => {
       console.warn("Application confirmation email failed:", emailError);
     }
   }
+
+  return { resumeUrl };
 };
 
 export const mapRegistrationProfileToDashboardProfile = (

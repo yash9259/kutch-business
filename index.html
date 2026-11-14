@@ -16,6 +16,24 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" />
+
+    <!-- First paint: white page + logo loader, so the SEO text below never shows as unstyled plain text. -->
+    <style>
+      html, body { margin: 0; background: #fff; }
+      #boot-loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #fff; }
+      #boot-loader img { width: 72px; height: 72px; object-fit: contain; }
+      #boot-loader .spin { width: 28px; height: 28px; border: 3px solid #f3d0d0; border-top-color: #c41e1e; border-radius: 50%; animation: boot-spin .8s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      /* Crawler copy stays in the HTML but is not shown until/unless the app fails to start. */
+      #root.prerender { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+    <noscript>
+      <style>
+        #boot-loader { display: none !important; }
+        #root.prerender { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 16px; font-family: system-ui, sans-serif; }
+      </style>
+    </noscript>
 
     <meta property="og:site_name" content="Kutch Business" />
     <meta property="og:locale" content="en_IN" />
@@ -69,7 +87,8 @@
   </head>
 
   <body>
-    <div id="root">
+    <div id="boot-loader" aria-hidden="true"><img src="/logo.png" alt="" /><div class="spin"></div></div>
+    <div id="root" class="prerender">
       <!-- Replaced by the React app on load. Gives non-JS crawlers real content. -->
       <header>
         <h1>Kutch Business - Jobs in Kutch, Gujarat</h1>
