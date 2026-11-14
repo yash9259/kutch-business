@@ -98,7 +98,18 @@ const Footer = () => (
         </div>
       </div>
       <div className="mt-10 pt-6 border-t border-border text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} kutch business. All rights reserved.
+        <p>© {new Date().getFullYear()} kutch business. All rights reserved.</p>
+        <p className="mt-1.5">
+          Developed by{" "}
+          <a
+            href="https://codinghunters.in/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-foreground hover:text-primary transition-colors"
+          >
+            CodingHunters
+          </a>
+        </p>
       </div>
     </div>
   </footer>
