@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, Briefcase, ArrowRight, Compass, Sparkles, Star } from "lucide-react";
+import { Search, Briefcase, ArrowRight, Compass, Sparkles, Star, FileCheck2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Layout from "@/components/layout/Layout";
@@ -33,16 +33,23 @@ const Index = () => {
   useEffect(() => {
     const loadHomepageData = async () => {
       try {
-        const [recentJobs, { count: candidateCount }, { count: approvedJobsTotal }] = await Promise.all([
+        const [recentJobs, { count: candidateCount }, { count: approvedJobsTotal }, applicationsResult] = await Promise.all([
           listRecentApprovedJobs(4),
           supabase.from("candidate_profiles").select("user_id", { count: "exact", head: true }),
           supabase.from("job_posts").select("id", { count: "exact", head: true }).eq("status", "approved"),
+          // Total applications, counting applicants with an account and without one (public-safe count function).
+          supabase.rpc("get_total_applications_count"),
         ]);
 
         setApprovedJobs(recentJobs);
         setApprovedJobsCount(approvedJobsTotal || 0);
+        const totalApplications = Number(applicationsResult.data);
         setStats([
           { label: "Active Opportunities", value: formatCount(approvedJobsTotal || 0), icon: Briefcase, color: "from-primary to-red-500", glow: "shadow-primary/10" },
+          // Only shown when the count function exists in the database (see TOTAL_APPLICATIONS_COUNT.sql).
+          ...(!applicationsResult.error && Number.isFinite(totalApplications)
+            ? [{ label: "Total Applications", value: formatCount(totalApplications), icon: FileCheck2, color: "from-primary to-red-500", glow: "shadow-primary/10" }]
+            : []),
         ]);
       } catch (error) {
         toast.error(error instanceof Error ? error.message : "Failed to load homepage data");
@@ -157,7 +164,7 @@ const Index = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-16 grid grid-cols-1 gap-6 max-w-xs mx-auto"
+            className={`mt-16 grid grid-cols-1 gap-6 mx-auto ${stats.length > 1 ? "sm:grid-cols-2 max-w-xl" : "max-w-xs"}`}
           >
             {stats.map((s) => (
               <div
