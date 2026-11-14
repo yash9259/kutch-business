@@ -142,6 +142,10 @@ const parseSalary = (value: string) => {
   return Number.isFinite(parsed) ? parsed : null;
 };
 
+// Salaries are always shown per month. Older rows saved without the unit get it added here.
+const toMonthlySalary = (text: string) =>
+  !text || text === "Not specified" || /month/i.test(text) ? text : `${text} / month`;
+
 const mapJobRowToCard = (job: {
   id: string;
   position: string;
@@ -169,12 +173,13 @@ const mapJobRowToCard = (job: {
   id: job.id,
   position: job.position,
   location: job.location,
-  salaryRange:
+  salaryRange: toMonthlySalary(
     job.salary_range_text ||
-    [job.salary_min ? formatMoney(job.salary_min) : "", job.salary_max ? formatMoney(job.salary_max) : ""]
-      .filter(Boolean)
-      .join(" - ") ||
-    "Not specified",
+      [job.salary_min ? formatMoney(job.salary_min) : "", job.salary_max ? formatMoney(job.salary_max) : ""]
+        .filter(Boolean)
+        .join(" - ") ||
+      "Not specified",
+  ),
   experience: job.experience || "Any experience",
   qualification: job.qualification || "Not specified",
   vacancy: job.vacancy || 1,

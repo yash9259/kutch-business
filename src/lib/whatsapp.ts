@@ -46,3 +46,39 @@ export const buildJobWhatsAppText = (d: JobWhatsAppDetails): string =>
 
 export const buildWhatsAppLink = (text: string, number: string = SITE.whatsappNumber) =>
   `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+
+export interface ApplicationWhatsAppDetails {
+  jobId?: string;
+  position: string;
+  companyName: string;
+  name: string;
+  phone: string;
+  email?: string;
+  city?: string;
+  message?: string;
+  resumeName?: string | null;
+}
+
+/** Message the candidate sends to the job provider after applying. */
+export const buildApplicationWhatsAppText = (d: ApplicationWhatsAppDetails): string =>
+  [
+    "*NEW JOB APPLICATION - Kutch Business*",
+    "",
+    `*Applied for:* ${v(d.position)} at ${v(d.companyName)}`,
+    `*Candidate name:* ${v(d.name)}`,
+    `*Mobile:* ${v(d.phone)}`,
+    `*Email:* ${v(d.email)}`,
+    `*City:* ${v(d.city)}`,
+    `*Message:* ${v(d.message, "-")}`,
+    d.resumeName ? `*Resume:* ${d.resumeName} (uploaded on Kutch Business)` : "",
+    d.jobId ? `\nJob ID: ${d.jobId}` : "",
+  ]
+    .filter((line, i, arr) => !(line === "" && arr[i - 1] === ""))
+    .join("\n");
+
+/** Returns a wa.me link to the job provider's number, or null when the number is not a valid 10-digit mobile. */
+export const buildEmployerWhatsAppLink = (contact: string | null | undefined, text: string): string | null => {
+  const digits = (contact || "").replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  return buildWhatsAppLink(text, `91${digits.slice(-10)}`);
+};

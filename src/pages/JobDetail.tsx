@@ -24,6 +24,11 @@ const JobDetail = () => {
   const [allApprovedJobs, setAllApprovedJobs] = useState<Job[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  // Always open the job details from the top.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [id]);
+
   useEffect(() => {
     const loadJob = async () => {
       if (!id) {
@@ -104,7 +109,7 @@ const JobDetail = () => {
   ];
 
   const handleApply = () =>
-    startApply({ id: job.id, position: job.position, companyName: job.companyName });
+    startApply({ id: job.id, position: job.position, companyName: job.companyName, interviewContact: job.interviewContact });
 
   return (
     <Layout>
@@ -167,7 +172,6 @@ const JobDetail = () => {
                       <span className="text-xl font-black text-primary tabular-nums tracking-tighter">
                         {job.salaryRange}
                       </span>
-                      <span className="text-xs text-muted-foreground font-semibold">/ year</span>
                     </div>
                   </div>
                 </div>
@@ -353,7 +357,7 @@ const JobDetail = () => {
                     <JobCard
                       key={j.id}
                       job={j}
-                      onApply={() => startApply({ id: j.id, position: j.position, companyName: j.companyName })}
+                      onApply={() => startApply({ id: j.id, position: j.position, companyName: j.companyName, interviewContact: j.interviewContact })}
                     />
                   ))}
                 </div>

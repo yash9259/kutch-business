@@ -54,13 +54,10 @@ const PostJob = () => {
       !form.position ||
       !form.location ||
       !form.companyName ||
-      !form.companyEmail ||
       !form.responsibilities ||
       !form.gender ||
       !form.vacancy ||
       !form.jobTime ||
-      !form.jobStartTime ||
-      !form.jobEndTime ||
       !form.interviewContact
     ) {
       toast.error("Please fill in all required fields");
@@ -78,10 +75,20 @@ const PostJob = () => {
       return;
     }
 
-    if (form.jobStartTime >= form.jobEndTime) {
+    if (form.jobStartTime && form.jobEndTime && form.jobStartTime >= form.jobEndTime) {
       toast.error("End time must be after start time");
       return;
     }
+
+    // Start / end time are optional: send whatever the employer filled in.
+    const jobTimingDetails =
+      form.jobStartTime && form.jobEndTime
+        ? `${form.jobStartTime} - ${form.jobEndTime}`
+        : form.jobStartTime
+          ? `From ${form.jobStartTime}`
+          : form.jobEndTime
+            ? `Till ${form.jobEndTime}`
+            : "";
 
     try {
       setIsSubmitting(true);
@@ -95,7 +102,7 @@ const PostJob = () => {
         salaryMin: form.salaryMin,
         salaryMax: form.salaryMax,
         jobTime: form.jobTime,
-        jobTimingDetails: `${form.jobStartTime} - ${form.jobEndTime}`,
+        jobTimingDetails,
         location: form.location,
         interviewName: form.interviewName,
         interviewContact: form.interviewContact,
@@ -200,7 +207,7 @@ const PostJob = () => {
                 />
               </div>
               <div>
-                <Label>Company Email ID *</Label>
+                <Label>Company Email ID (optional)</Label>
                 <Input 
                   type="email"
                   value={form.companyEmail} 
@@ -274,22 +281,23 @@ const PostJob = () => {
                 />
               </div>
               <div>
-                <Label>Salary Range (Min)</Label>
+                <Label>Monthly Salary - Min (per month)</Label>
                 <Input 
                   value={form.salaryMin} 
                   onChange={(e) => update("salaryMin", e.target.value)} 
                   className="mt-1.5 h-11" 
-                  placeholder="e.g., 20000"
+                  placeholder="e.g., 15000 per month"
                 />
               </div>
               <div>
-                <Label>Salary Range (Max)</Label>
+                <Label>Monthly Salary - Max (per month)</Label>
                 <Input 
                   value={form.salaryMax} 
                   onChange={(e) => update("salaryMax", e.target.value)} 
                   className="mt-1.5 h-11" 
-                  placeholder="e.g., 50000"
+                  placeholder="e.g., 30000 per month"
                 />
+                <p className="mt-1 text-xs text-muted-foreground">Enter salary per month in rupees</p>
               </div>
               <div>
                 <Label>Job Time *</Label>
@@ -307,7 +315,7 @@ const PostJob = () => {
                 </Select>
               </div>
               <div>
-                <Label>Start Time *</Label>
+                <Label>Start Time (optional)</Label>
                 <Input
                   type="time"
                   value={form.jobStartTime}
@@ -316,7 +324,7 @@ const PostJob = () => {
                 />
               </div>
               <div>
-                <Label>End Time *</Label>
+                <Label>End Time (optional)</Label>
                 <Input
                   type="time"
                   value={form.jobEndTime}

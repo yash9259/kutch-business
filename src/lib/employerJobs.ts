@@ -36,15 +36,15 @@ const parseSalary = (value: string) => {
 
 const formatSalaryText = (min: number | null, max: number | null) => {
   if (min && max) {
-    return `₹${min.toLocaleString("en-IN")} - ₹${max.toLocaleString("en-IN")}`;
+    return `₹${min.toLocaleString("en-IN")} - ₹${max.toLocaleString("en-IN")} / month`;
   }
 
   if (min) {
-    return `From ₹${min.toLocaleString("en-IN")}`;
+    return `From ₹${min.toLocaleString("en-IN")} / month`;
   }
 
   if (max) {
-    return `Up to ₹${max.toLocaleString("en-IN")}`;
+    return `Up to ₹${max.toLocaleString("en-IN")} / month`;
   }
 
   return null;
@@ -84,10 +84,6 @@ export const submitEmployerJob = async (
     throw new Error("Job timing is required");
   }
 
-  if (!input.jobTimingDetails?.trim()) {
-    throw new Error("Set timings is required");
-  }
-
   if (!input.interviewContact?.trim()) {
     throw new Error("Interview contact is required");
   }
@@ -99,7 +95,10 @@ export const submitEmployerJob = async (
 
   const salaryMin = parseSalary(input.salaryMin);
   const salaryMax = parseSalary(input.salaryMax);
-  const jobTimeText = `${input.jobTime.trim()} - ${input.jobTimingDetails.trim()}`;
+  const jobTimingDetails = input.jobTimingDetails?.trim() || "";
+  const jobTimeText = jobTimingDetails ? `${input.jobTime.trim()} - ${jobTimingDetails}` : input.jobTime.trim();
+  // Company email is optional. The DB column is NOT NULL, so an empty string means "not provided".
+  const employerEmail = input.companyEmail?.trim().toLowerCase() || "";
 
   // Jobs go live immediately. No admin approval step.
   const initialStatus = "approved" as const;
@@ -123,7 +122,7 @@ export const submitEmployerJob = async (
       description: input.responsibilities.trim() || null,
       interview_contact_name: input.interviewName.trim() || null,
       interview_contact_number: input.interviewContact.trim(),
-      company_email: input.companyEmail.trim().toLowerCase(),
+      company_email: employerEmail,
       status: initialStatus,
     })
     .select("id, position, company_name, location, company_email")
@@ -139,7 +138,7 @@ export const submitEmployerJob = async (
       `Company: ${jobRow.company_name}`,
       `Position: ${jobRow.position}`,
       `Location: ${jobRow.location}`,
-      `Employer Email: ${jobRow.company_email}`,
+      `Employer Email: ${jobRow.company_email || "Not provided"}`,
       `Job ID: ${jobRow.id}`,
       "Status: Live (Direct Publish)",
     ].join("\n"),
@@ -157,10 +156,10 @@ export const submitEmployerJob = async (
   // Send confirmation email to employer
   let emailSent = false;
   let emailError: string | null = null;
-  try {
+  if (employerEmail) try {
     const salaryRange = formatSalaryText(salaryMin, salaryMax);
     await sendEmployerEmail({
-      employerEmail: input.companyEmail.trim().toLowerCase(),
+      employerEmail,
       employerName: input.interviewName.trim() || "Employer",
       jobPosition: input.position.trim(),
       companyName: input.companyName.trim(),
@@ -177,7 +176,7 @@ export const submitEmployerJob = async (
         location: input.location || "Not specified",
         interviewName: input.interviewName || "Not specified",
         interviewContact: input.interviewContact || "Not specified",
-        companyEmail: input.companyEmail.trim().toLowerCase(),
+        companyEmail: employerEmail,
         responsibilities: input.responsibilities || "Not specified",
       },
     });
@@ -203,7 +202,7 @@ export const submitEmployerJob = async (
       location: input.location.trim(),
       interviewName: input.interviewName.trim(),
       interviewContact: input.interviewContact.trim(),
-      companyEmail: input.companyEmail.trim().toLowerCase(),
+      companyEmail: employerEmail,
       responsibilities: input.responsibilities.trim(),
     }),
   );
@@ -366,8 +365,8 @@ export const updateJobStatusWithEmail = async (jobId: string, newStatus: "approv
     throw new Error(updateError.message);
   }
 
-  // Send email
-  try {
+  // Send email (company email is optional, so skip when it was not provided)
+  if (jobRow.company_email) try {
     await sendEmployerEmail({
       employerEmail: jobRow.company_email,
       employerName: jobRow.interview_contact_name || "Employer",

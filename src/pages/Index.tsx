@@ -264,7 +264,7 @@ const Index = () => {
               <JobCard
                 key={job.id}
                 job={job}
-                onApply={() => startApply({ id: job.id, position: job.position, companyName: job.companyName })}
+                onApply={() => startApply({ id: job.id, position: job.position, companyName: job.companyName, interviewContact: job.interviewContact })}
               />
             ))
           )}

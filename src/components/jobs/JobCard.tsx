@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { MapPin, Clock, Briefcase, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { Job } from "@/lib/mockData";
 
 interface JobCardProps {
@@ -43,11 +43,14 @@ const JobCard = ({
   applicationStatus,
   isApplyPending = false,
   isSavePending = false,
-}: JobCardProps) => (
+}: JobCardProps) => {
+  const navigate = useNavigate();
+  return (
   <motion.div
+    onClick={() => navigate(`/jobs/${job.id}`)}
     whileHover={{ y: -3 }}
     transition={{ duration: 0.25, ease: "easeOut" }}
-    className="bg-card p-5 sm:p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-border/70 hover:border-primary/30 transition-all flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 relative overflow-hidden group"
+    className="cursor-pointer bg-card p-5 sm:p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] border border-border/70 hover:border-primary/30 transition-all flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 relative overflow-hidden group"
   >
     {/* Left glowing accent bar on hover */}
     <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-gradient-to-b from-primary via-red-500 to-primary transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 pointer-events-none" />
@@ -91,7 +94,7 @@ const JobCard = ({
       </div>
       
       {showActions && (
-        <div className="flex gap-2">
+        <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
           {onSave && (
             <Button
               variant={isSaved ? "secondary" : "outline"}
@@ -116,6 +119,7 @@ const JobCard = ({
       )}
     </div>
   </motion.div>
-);
+  );
+};
 
 export default JobCard;

@@ -16,11 +16,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
 import { applyToJobAsGuest, normalizeIndianPhone } from "@/lib/candidateDashboard";
+import { buildApplicationWhatsAppText, buildEmployerWhatsAppLink } from "@/lib/whatsapp";
 
 export interface ApplyTarget {
   id: string;
   position: string;
   companyName: string;
+  /** Job provider's contact number. The application details are sent to it by WhatsApp message. */
+  interviewContact?: string;
 }
 
 interface ApplyDialogProps {
@@ -42,11 +45,13 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
   const [resume, setResume] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [employerLink, setEmployerLink] = useState<string | null>(null);
 
   const close = () => {
     setForm(emptyForm);
     setResume(null);
     setDone(false);
+    setEmployerLink(null);
     onClose();
   };
 
@@ -91,7 +96,27 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
         message: form.message,
         resume,
       });
+      // Send the applicant's details to the job provider as a WhatsApp message.
+      const link = buildEmployerWhatsAppLink(
+        job.interviewContact,
+        buildApplicationWhatsAppText({
+          jobId: job.id,
+          position: job.position,
+          companyName: job.companyName,
+          name: form.name.trim(),
+          phone: normalizeIndianPhone(form.phone),
+          email: form.email.trim(),
+          city: form.city.trim(),
+          message: form.message.trim(),
+          resumeName: resume?.name,
+        }),
+      );
+      setEmployerLink(link);
       setDone(true);
+      if (link) {
+        // If the browser blocks the pop-up, the success screen has a button for the same link.
+        window.open(link, "_blank", "noopener,noreferrer");
+      }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unable to submit application");
     } finally {
@@ -109,7 +134,19 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
             <DialogDescription>
               Your application for {job?.position} at {job?.companyName} has been sent. The employer or our team will contact you on {normalizeIndianPhone(form.phone)}.
             </DialogDescription>
-            <Button onClick={close} className="mt-2">Done</Button>
+            {employerLink && (
+              <div className="space-y-1.5">
+                <Button asChild className="w-full">
+                  <a href={employerLink} target="_blank" rel="noreferrer">
+                    Send your details to the employer on WhatsApp
+                  </a>
+                </Button>
+                <p className="text-xs text-muted-foreground">
+                  WhatsApp opens with your name, number and message filled in. Tap Send so the employer gets your details.
+                </p>
+              </div>
+            )}
+            <Button variant={employerLink ? "outline" : "default"} onClick={close} className="mt-2">Done</Button>
           </div>
         ) : (
           <>
