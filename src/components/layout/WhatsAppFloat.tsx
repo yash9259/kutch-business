@@ -1,3 +1,4 @@
+import { trackEvent } from "@/lib/analytics";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +15,7 @@ const WhatsAppFloat = () => {
           href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackEvent("whatsapp_click")}
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"
         >

@@ -15,12 +15,23 @@
     {
       "source": "/(sitemap.xml|robots.txt|llms.txt)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    },
+    {
+      "source": "/(admin|dashboard|login|register|reset-password|r)(/.*)?",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/jobs/:id", "destination": "/_spa.html" },
+    { "source": "/blog/:slug", "destination": "/_spa.html" },
+    { "source": "/admin", "destination": "/_spa.html" },
+    { "source": "/admin/:path*", "destination": "/_spa.html" },
+    { "source": "/dashboard", "destination": "/_spa.html" },
+    { "source": "/dashboard/:path*", "destination": "/_spa.html" },
+    { "source": "/login", "destination": "/_spa.html" },
+    { "source": "/register", "destination": "/_spa.html" },
+    { "source": "/reset-password", "destination": "/_spa.html" },
+    { "source": "/create-profile", "destination": "/_spa.html" },
+    { "source": "/r/:file", "destination": "/_spa.html" }
   ]
 }

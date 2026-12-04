@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { CheckCircle2, Building2, Briefcase, MapPin, Phone, FileText } from "lucide-react";
 import { submitEmployerJob } from "@/lib/employerJobs";
 import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
+import { trackEvent } from "@/lib/analytics";
 import Seo from "@/components/seo/Seo";
 import FaqSection from "@/components/seo/FaqSection";
 import { POST_JOB_FAQS } from "@/lib/siteConfig";
@@ -112,6 +113,7 @@ const PostJob = () => {
       });
       setWhatsapp({ sent: result.whatsappSent, link: result.whatsappLink });
       setSubmitted(true);
+      trackEvent("job_post", { location: form.location });
       // No WhatsApp API needed: open a chat to the Kutch Business number with every job detail pre-filled.
       // If the browser blocks the pop-up, the success screen shows a button for the same link.
       if (!result.whatsappSent) {

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -8,35 +8,43 @@ import RequireAdminAuth from "@/components/auth/RequireAdminAuth";
 import RequireCandidateAuth from "@/components/auth/RequireCandidateAuth";
 import { AuthProvider } from "@/hooks/use-auth";
 import Index from "./pages/Index";
-import Jobs from "./pages/Jobs";
-import JobDetail from "./pages/JobDetail";
-import CityJobs from "./pages/CityJobs";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
-import ResetPassword from "./pages/ResetPassword";
-import PostJob from "./pages/PostJob";
-import Dashboard from "./pages/Dashboard";
-import DashboardJobs from "./pages/dashboard/DashboardJobs";
-import DashboardApplications from "./pages/dashboard/DashboardApplications";
-import DashboardSavedJobs from "./pages/dashboard/DashboardSavedJobs";
-import DashboardProfile from "./pages/dashboard/DashboardProfile";
-import DashboardEducation from "./pages/dashboard/DashboardEducation";
-import DashboardExperience from "./pages/dashboard/DashboardExperience";
-import DashboardResume from "./pages/dashboard/DashboardResume";
-import DashboardReferences from "./pages/dashboard/DashboardReferences";
-import AdminLayout from "./components/layout/AdminLayout";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import JobManagement from "./pages/admin/JobManagement";
-import JobReview from "./pages/admin/JobReview";
-import CandidateManagement from "./pages/admin/CandidateManagement";
-import CandidateProfile from "./pages/admin/CandidateProfile";
-import ApplicationsManagement from "./pages/admin/ApplicationsManagement";
-import NotificationsSystem from "./pages/admin/NotificationsSystem";
-import SystemSettings from "./pages/admin/SystemSettings";
 import NotFound from "./pages/NotFound";
-import ResumeViewer from "./pages/ResumeViewer";
+import PostJob from "./pages/PostJob";
+import CityJobs from "./pages/CityJobs";
+import JobDetail from "./pages/JobDetail";
+import Jobs from "./pages/Jobs";
 import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
+import { initAnalytics, trackPageView } from "@/lib/analytics";
+
+const Register = lazy(() => import("./pages/Register"));
+const Login = lazy(() => import("./pages/Login"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const FindCandidates = lazy(() => import("./pages/FindCandidates"));
+const About = lazy(() => import("./pages/About"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const SeoManagement = lazy(() => import("./pages/admin/SeoManagement"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const DashboardJobs = lazy(() => import("./pages/dashboard/DashboardJobs"));
+const DashboardApplications = lazy(() => import("./pages/dashboard/DashboardApplications"));
+const DashboardSavedJobs = lazy(() => import("./pages/dashboard/DashboardSavedJobs"));
+const DashboardProfile = lazy(() => import("./pages/dashboard/DashboardProfile"));
+const DashboardEducation = lazy(() => import("./pages/dashboard/DashboardEducation"));
+const DashboardExperience = lazy(() => import("./pages/dashboard/DashboardExperience"));
+const DashboardResume = lazy(() => import("./pages/dashboard/DashboardResume"));
+const DashboardReferences = lazy(() => import("./pages/dashboard/DashboardReferences"));
+const AdminLayout = lazy(() => import("./components/layout/AdminLayout"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const JobManagement = lazy(() => import("./pages/admin/JobManagement"));
+const JobReview = lazy(() => import("./pages/admin/JobReview"));
+const CandidateManagement = lazy(() => import("./pages/admin/CandidateManagement"));
+const CandidateProfile = lazy(() => import("./pages/admin/CandidateProfile"));
+const ApplicationsManagement = lazy(() => import("./pages/admin/ApplicationsManagement"));
+const NotificationsSystem = lazy(() => import("./pages/admin/NotificationsSystem"));
+const SystemSettings = lazy(() => import("./pages/admin/SystemSettings"));
+const SeekerManagement = lazy(() => import("./pages/admin/SeekerManagement"));
+const ResumeViewer = lazy(() => import("./pages/ResumeViewer"));
 
 const queryClient = new QueryClient();
 
@@ -45,6 +53,13 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pathname]);
+  // Analytics is a no-op unless VITE_GTM_ID / VITE_GA_MEASUREMENT_ID / VITE_CLARITY_ID is set.
+  useEffect(() => {
+    initAnalytics();
+    // Wait a tick so <Seo> has set document.title for the new route.
+    const t = window.setTimeout(() => trackPageView(pathname), 300);
+    return () => window.clearTimeout(t);
   }, [pathname]);
   return null;
 };
@@ -58,11 +73,16 @@ const App = () => {
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/jobs" element={<Jobs />} />
             <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/jobs-in/:city" element={<CityJobs />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/page/:page" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             {CANDIDATE_ACCOUNTS_ENABLED ? (
               <>
                 <Route path="/register" element={<Register />} />
@@ -77,6 +97,8 @@ const App = () => {
             )}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/post-job" element={<PostJob />} />
+            <Route path="/create-profile" element={<Navigate to="/jobs" replace />} />
+            <Route path="/find-candidates" element={<FindCandidates />} />
             <Route path="/r/:file" element={<ResumeViewer />} />
 
             {!CANDIDATE_ACCOUNTS_ENABLED && <Route path="/dashboard/*" element={<Navigate to="/" replace />} />}
@@ -102,13 +124,16 @@ const App = () => {
                 <Route path="candidates/profile" element={<CandidateProfile />} />
                 <Route path="candidates/profile/:candidateId" element={<CandidateProfile />} />
                 <Route path="applications" element={<ApplicationsManagement />} />
+                <Route path="job-seekers" element={<SeekerManagement />} />
                 <Route path="notifications" element={<NotificationsSystem />} />
                 <Route path="settings" element={<SystemSettings />} />
+                <Route path="seo" element={<SeoManagement />} />
               </Route>
             </Route>
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

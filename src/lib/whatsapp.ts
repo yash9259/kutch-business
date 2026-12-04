@@ -56,6 +56,10 @@ export interface ApplicationWhatsAppDetails {
   email?: string;
   city?: string;
   message?: string;
+  qualification?: string;
+  experience?: string;
+  skills?: string;
+  expectedSalary?: string;
   resumeName?: string | null;
   resumeUrl?: string | null;
 }
@@ -70,6 +74,10 @@ export const buildApplicationWhatsAppText = (d: ApplicationWhatsAppDetails): str
     `*Mobile:* ${v(d.phone)}`,
     `*Email:* ${v(d.email)}`,
     `*City:* ${v(d.city)}`,
+    d.qualification ? `*Qualification:* ${d.qualification}` : "",
+    d.experience ? `*Experience:* ${d.experience}` : "",
+    d.skills ? `*Skills:* ${d.skills}` : "",
+    d.expectedSalary ? `*Expected salary:* ${d.expectedSalary}` : "",
     `*Message:* ${v(d.message, "-")}`,
     d.resumeName ? `*Resume:* ${d.resumeName}` : "",
     d.resumeUrl ? `*View resume:* ${d.resumeUrl}` : "",

@@ -1,5 +1,7 @@
 import type { Job } from "@/lib/mockData";
-import { SITE, absoluteUrl, type FaqItem } from "@/lib/siteConfig";
+import { SITE, absoluteUrl, jobValidThrough, isJobExpired, type FaqItem } from "@/lib/siteConfig";
+import type { BlogPost } from "@/lib/blog";
+import { plainText } from "@/lib/blog";
 
 type JsonLd = Record<string, unknown>;
 
@@ -96,7 +98,7 @@ const KNOWN_GUJARAT = ["bhuj", "gandhidham", "adipur", "anjar", "mundra", "mandv
 
 export const jobPostingJsonLd = (job: Job): JsonLd => {
   const posted = job.postedAtISO || (job.postedAt ? `${job.postedAt}T00:00:00Z` : new Date().toISOString());
-  const validThrough = new Date(new Date(posted).getTime() + 45 * 24 * 60 * 60 * 1000).toISOString();
+  const validThrough = jobValidThrough(posted).toISOString();
   const amounts = parseAmounts(job.salaryRange || "");
 
   const description = [
@@ -157,4 +159,56 @@ export const jobPostingJsonLd = (job: Job): JsonLd => {
   }
 
   return ld;
+};
+
+/** Expired jobs must not carry JobPosting markup (Google treats it as stale). */
+export const jobPostingJsonLdIfActive = (job: Job): JsonLd | null =>
+  isJobExpired(job.postedAtISO) ? null : jobPostingJsonLd(job);
+
+export const webPageJsonLd = (opts: { path: string; name: string; description: string; type?: string; about?: string }): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": opts.type || "WebPage",
+  "@id": `${absoluteUrl(opts.path)}#webpage`,
+  url: absoluteUrl(opts.path),
+  name: opts.name,
+  description: opts.description,
+  inLanguage: "en-IN",
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  publisher: { "@id": `${SITE.url}/#organization` },
+  ...(opts.about ? { about: { "@type": "Place", name: opts.about } } : {}),
+});
+
+export const blogJsonLd = (posts: Pick<BlogPost, "slug" | "title">[]): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${SITE.url}/blog#blog`,
+  url: absoluteUrl("/blog"),
+  name: "Kutch Business Blog: job search and hiring guides",
+  inLanguage: "en-IN",
+  publisher: { "@id": `${SITE.url}/#organization` },
+  blogPost: posts.slice(0, 20).map((p) => ({ "@type": "BlogPosting", headline: p.title, url: absoluteUrl(`/blog/${p.slug}`) })),
+});
+
+/** Editorial posts are credited to the organization; a Person is used only when an admin types a personal author name. */
+export const articleJsonLd = (post: BlogPost): JsonLd => {
+  const isOrgAuthor = /editorial team|kutch business/i.test(post.author);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${absoluteUrl(`/blog/${post.slug}`)}#article`,
+    headline: post.title.slice(0, 110),
+    description: post.metaDescription,
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    image: [post.featuredImage || SITE.ogImage],
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    inLanguage: "en-IN",
+    articleSection: post.category,
+    keywords: [post.focusKeyword, ...post.tags].filter(Boolean).join(", "),
+    wordCount: plainText(post.body).split(" ").length,
+    author: isOrgAuthor
+      ? { "@type": "Organization", name: SITE.name, url: SITE.url }
+      : { "@type": "Person", name: post.author },
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
 };

@@ -15,7 +15,9 @@ import JobCard from "@/components/jobs/JobCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useJobApply } from "@/hooks/use-job-apply";
 import Seo from "@/components/seo/Seo";
-import { jobPostingJsonLd, breadcrumbJsonLd } from "@/lib/structuredData";
+import { jobPostingJsonLdIfActive, breadcrumbJsonLd } from "@/lib/structuredData";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { CITY_LANDINGS, isJobExpired } from "@/lib/siteConfig";
 
 const JobDetail = () => {
   const { startApply, applyDialog } = useJobApply();
@@ -108,6 +110,16 @@ const JobDetail = () => {
     { icon: Calendar, label: "Posted On", value: postedDays === 0 ? "Today" : `${postedDays} day${postedDays !== 1 ? "s" : ""} ago` },
   ];
 
+  // Expired vacancies stay readable for visitors but are removed from search: noindex, no JobPosting markup.
+  const expired = isJobExpired(job.postedAtISO);
+  const jobCity = CITY_LANDINGS.find((c) => c.slug !== "kutch" && job.location.toLowerCase().includes(c.name.toLowerCase()));
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Jobs", path: "/jobs" },
+    ...(jobCity ? [{ name: `Jobs in ${jobCity.name}`, path: `/jobs-in/${jobCity.slug}` }] : []),
+    { name: job.position, path: `/jobs/${job.id}` },
+  ];
+
   const handleApply = () =>
     startApply({ id: job.id, position: job.position, companyName: job.companyName, interviewContact: job.interviewContact });
 
@@ -118,13 +130,10 @@ const JobDetail = () => {
         description={`${job.companyName} is hiring a ${job.position} in ${job.location}. Salary: ${job.salaryRange}. Experience: ${job.experience}. Vacancies: ${job.vacancy}. Apply on Kutch Business.`}
         path={`/jobs/${job.id}`}
         type="article"
+        noindex={expired}
         jsonLd={[
-          jobPostingJsonLd(job),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Jobs", path: "/jobs" },
-            { name: job.position, path: `/jobs/${job.id}` },
-          ]),
+          ...(expired ? [] : [jobPostingJsonLdIfActive(job)!]),
+          breadcrumbJsonLd(crumbs),
         ]}
       />
       {/* Sub-header navigation */}
@@ -137,6 +146,13 @@ const JobDetail = () => {
             <ArrowLeft className="h-4 w-4 transform group-hover:-translate-x-1 transition-transform" /> 
             <span>Back to Job Listings</span>
           </Link>
+          <div className="mt-3"><Breadcrumbs items={crumbs} /></div>
+          {expired && (
+            <p role="status" className="mt-1 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900">
+              This vacancy was posted more than 45 days ago and may already be filled. See{" "}
+              <Link to={jobCity ? `/jobs-in/${jobCity.slug}` : "/jobs"} className="underline">current openings{jobCity ? ` in ${jobCity.name}` : ""}</Link>.
+            </p>
+          )}
         </div>
       </div>
 

@@ -10,7 +10,10 @@ import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/jobs", label: "Browse Jobs" },
+  { to: "/find-candidates", label: "Find Candidates" },
   { to: "/post-job", label: "Post a Job" },
+  { to: "/blog", label: "Blog" },
+  { to: "/about", label: "About" },
   ...(CANDIDATE_ACCOUNTS_ENABLED ? [{ to: "/register", label: "Register" }] : []),
 ];
 

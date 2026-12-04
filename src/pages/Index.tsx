@@ -15,6 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import Seo from "@/components/seo/Seo";
 import FaqSection from "@/components/seo/FaqSection";
 import { CANDIDATE_ACCOUNTS_ENABLED, CITY_LANDINGS, HOME_FAQS, SITE } from "@/lib/siteConfig";
+import { STATIC_POSTS } from "@/lib/blog";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/structuredData";
 
 const formatCount = (value: number) => value.toLocaleString("en-IN");
@@ -228,6 +229,11 @@ const Index = () => {
                   Post a Job Listing
                 </Button>
               </Link>
+              <Link to="/find-candidates" className="inline-block ml-3">
+                <Button variant="ghost" className="px-4 font-semibold">
+                  Find Candidates
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -292,6 +298,16 @@ const Index = () => {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="container py-8" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" className="text-2xl font-bold text-foreground mb-2">Job search guides for Kutch</h2>
+        <p className="text-sm text-muted-foreground mb-4">Practical advice on resumes, interviews and finding work near you. <Link to="/blog" className="text-primary underline underline-offset-2">See all guides</Link></p>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {STATIC_POSTS.slice(0, 4).map((p) => (
+            <li key={p.slug}><Link to={`/blog/${p.slug}`} className="text-sm font-semibold text-foreground hover:text-primary transition-colors">{p.title}</Link></li>
+          ))}
+        </ul>
       </section>
 
       <FaqSection faqs={HOME_FAQS} />

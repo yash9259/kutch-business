@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { loadPageOverrides, type PageSeoOverride } from "@/lib/seo/overrides";
 import { SITE, absoluteUrl } from "@/lib/siteConfig";
 
 interface SeoProps {
@@ -41,22 +42,39 @@ const upsertLink = (rel: string, href: string) => {
  */
 const Seo = ({ title, description, path, image, noindex, type = "website", jsonLd }: SeoProps) => {
   const jsonKey = jsonLd ? JSON.stringify(jsonLd) : "";
+  const [override, setOverride] = useState<PageSeoOverride | undefined>();
+  const overridePath = path ?? (typeof window !== "undefined" ? window.location.pathname : "/");
+
+  // Admin-managed title/description/canonical/noindex (SEO dashboard). Private pages are never overridden.
+  useEffect(() => {
+    if (noindex) return;
+    let cancelled = false;
+    loadPageOverrides().then((map) => {
+      if (!cancelled) setOverride(map.get(overridePath));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [overridePath, noindex]);
 
   useEffect(() => {
-    const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
-    const canonical = absoluteUrl(path ?? window.location.pathname);
-    const img = image || SITE.logo;
+    const effTitle = override?.seo_title || title;
+    const effDescription = override?.meta_description || description;
+    const effNoindex = noindex || !!override?.noindex;
+    const fullTitle = effTitle.includes(SITE.name) ? effTitle : `${effTitle} | ${SITE.name}`;
+    const canonical = override?.canonical_url || absoluteUrl(path ?? window.location.pathname);
+    const img = image || SITE.ogImage;
 
     document.title = fullTitle;
-    upsertMeta('meta[name="description"]', { name: "description", content: description });
+    upsertMeta('meta[name="description"]', { name: "description", content: effDescription });
     upsertMeta('meta[name="robots"]', {
       name: "robots",
-      content: noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      content: effNoindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     });
     upsertLink("canonical", canonical);
 
     upsertMeta('meta[property="og:title"]', { property: "og:title", content: fullTitle });
-    upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
+    upsertMeta('meta[property="og:description"]', { property: "og:description", content: effDescription });
     upsertMeta('meta[property="og:type"]', { property: "og:type", content: type });
     upsertMeta('meta[property="og:url"]', { property: "og:url", content: canonical });
     upsertMeta('meta[property="og:image"]', { property: "og:image", content: img });
@@ -64,7 +82,7 @@ const Seo = ({ title, description, path, image, noindex, type = "website", jsonL
     upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: SITE.locale });
     upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: fullTitle });
-    upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
+    upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: effDescription });
     upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: img });
 
     // Replace page-level JSON-LD (the site-wide Organization/WebSite block in index.html is left alone).
@@ -83,7 +101,7 @@ const Seo = ({ title, description, path, image, noindex, type = "website", jsonL
     return () => {
       document.head.querySelectorAll(`script[${JSONLD_ATTR}]`).forEach((n) => n.remove());
     };
-  }, [title, description, path, image, noindex, type, jsonKey]);
+  }, [title, description, path, image, noindex, type, jsonKey, override]);
 
   return null;
 };

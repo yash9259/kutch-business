@@ -1,0 +1,23 @@
+name: SEO rebuild (sitemap, expiring jobs, scheduled blog posts)
+# The site prerenders job, city and blog pages at build time. This triggers a fresh Vercel deploy on a schedule so
+# that newly posted jobs, expired jobs and scheduled blog posts reach the sitemap and the static HTML.
+# Setup: Vercel project > Settings > Git > Deploy Hooks > create one, then add it as the repository secret
+# VERCEL_DEPLOY_HOOK_URL. Without the secret this workflow does nothing.
+on:
+  schedule:
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set - skipping."
+          else
+            curl -fsS -X POST "$HOOK"
+          fi

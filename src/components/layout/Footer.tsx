@@ -23,6 +23,11 @@ const Footer = () => (
           <h4 className="text-sm font-semibold text-foreground mb-3">For Candidates</h4>
           <ul className="space-y-2">
             <li><Link to="/jobs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Browse Jobs</Link></li>
+            <li><Link to="/jobs-in/kutch" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Jobs in Kutch</Link></li>
+            <li><Link to="/jobs-in/bhuj" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Jobs in Bhuj</Link></li>
+            <li><Link to="/jobs-in/gandhidham" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Jobs in Gandhidham</Link></li>
+            <li><Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Career Blog</Link></li>
+            <li><Link to="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About Us</Link></li>
             {CANDIDATE_ACCOUNTS_ENABLED && (
               <>
             <li><Link to="/register" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Register</Link></li>
@@ -35,6 +40,7 @@ const Footer = () => (
           <h4 className="text-sm font-semibold text-foreground mb-3">For Employers</h4>
           <ul className="space-y-2">
             <li><Link to="/post-job" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Post a Job</Link></li>
+            <li><Link to="/find-candidates" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Find Candidates</Link></li>
           </ul>
         </div>
         <div>

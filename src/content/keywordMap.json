@@ -1,0 +1,489 @@
+{
+  "pages": [
+    {
+      "url": "/",
+      "type": "Home",
+      "primary": "job portal in kutch",
+      "secondary": [
+        "kutch business",
+        "jobs and hiring in kutch gujarat",
+        "job search website for kutch"
+      ],
+      "longTail": [
+        "local job portal for kutch gujarat"
+      ],
+      "intent": "Navigational / brand + commercial",
+      "content": "Brand and routing page: explains the platform, links to every city page, shows latest jobs and FAQs. Does not target city-specific job keywords.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/about",
+      "type": "About",
+      "primary": "about kutch business",
+      "secondary": [
+        "kutch job portal",
+        "local job portal in kutch gujarat"
+      ],
+      "longTail": [
+        "who runs kutch business job portal"
+      ],
+      "intent": "Navigational / trust",
+      "content": "Explains what Kutch Business is, who it serves and how listings work. No invented history or team.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs",
+      "type": "Listing",
+      "primary": "latest jobs in kutch",
+      "secondary": [
+        "job openings in kutch",
+        "browse jobs in kutch gujarat",
+        "new jobs in kutch today",
+        "kutch jobs list"
+      ],
+      "longTail": [
+        "job listings kutch gujarat today"
+      ],
+      "intent": "Commercial",
+      "content": "Searchable all-Kutch job list. City pages own location terms; this page owns the generic 'latest' intent.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/post-job",
+      "type": "Employer",
+      "primary": "post a job in kutch",
+      "secondary": [
+        "post job vacancy kutch",
+        "hire staff in kutch",
+        "free job posting in kutch",
+        "employer job posting kutch gujarat"
+      ],
+      "longTail": [
+        "where can employers post vacancies in kutch"
+      ],
+      "intent": "Commercial (employers)",
+      "content": "Employer conversion page with FAQ.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/find-candidates",
+      "type": "Employer",
+      "primary": "find candidates in kutch",
+      "secondary": [
+        "hire job seekers in kutch",
+        "candidate search kutch",
+        "find employees in kutch"
+      ],
+      "longTail": [],
+      "intent": "Commercial (employers)",
+      "content": "Search for job seeker profiles. Profiles are never prerendered or placed in the sitemap.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/kutch",
+      "type": "City",
+      "primary": "jobs in kutch",
+      "secondary": [
+        "job vacancy in kutch",
+        "private jobs in kutch",
+        "kachchh jobs",
+        "kutch job openings",
+        "kutch employment",
+        "jobs near me in kutch",
+        "walk in interview in kutch"
+      ],
+      "longTail": [
+        "apply online for jobs in kutch gujarat",
+        "latest private company jobs in kutch",
+        "urgent job vacancy in kutch",
+        "fresher jobs in kutch gujarat",
+        "10th pass jobs in kutch",
+        "12th pass jobs in kutch",
+        "graduate jobs in kutch",
+        "female jobs in kutch",
+        "kutch job portal for employers"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/bhuj",
+      "type": "City",
+      "primary": "jobs in bhuj",
+      "secondary": [
+        "fresher jobs in bhuj",
+        "private jobs in bhuj",
+        "hr jobs in bhuj",
+        "computer operator jobs in bhuj",
+        "part time jobs in bhuj",
+        "job vacancy in bhuj",
+        "office jobs in bhuj",
+        "sales jobs in bhuj",
+        "accountant jobs in bhuj",
+        "teacher jobs in bhuj",
+        "receptionist jobs in bhuj",
+        "bhuj job openings"
+      ],
+      "longTail": [
+        "latest private company jobs in bhuj gujarat",
+        "12th pass jobs in bhuj",
+        "jobs in bhuj for graduates",
+        "urgent hiring in bhuj",
+        "jobs near me in bhuj",
+        "part time jobs for students in bhuj",
+        "back office jobs in bhuj",
+        "female jobs in bhuj",
+        "bhuj kutch job portal"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/gandhidham",
+      "type": "City",
+      "primary": "jobs in gandhidham",
+      "secondary": [
+        "private jobs in gandhidham",
+        "fresher jobs in gandhidham",
+        "accountant jobs in gandhidham",
+        "sales jobs in gandhidham",
+        "it jobs in gandhidham",
+        "job vacancy in gandhidham",
+        "office jobs in gandhidham",
+        "logistics jobs in gandhidham",
+        "computer operator jobs in gandhidham",
+        "gandhidham job openings",
+        "back office jobs in gandhidham"
+      ],
+      "longTail": [
+        "fresher jobs in gandhidham kutch",
+        "accountant vacancy in gandhidham",
+        "job vacancy in gandhidham",
+        "jobs in gandhidham for freshers",
+        "12th pass jobs in gandhidham",
+        "part time jobs in gandhidham",
+        "import export jobs in gandhidham",
+        "jobs near me in gandhidham",
+        "female jobs in gandhidham"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/anjar",
+      "type": "City",
+      "primary": "jobs in anjar",
+      "secondary": [
+        "anjar job vacancy",
+        "factory jobs in anjar",
+        "sales jobs in anjar",
+        "anjar job openings",
+        "office jobs in anjar",
+        "accountant jobs in anjar"
+      ],
+      "longTail": [
+        "private jobs in anjar kutch",
+        "latest jobs in anjar gujarat",
+        "fresher jobs in anjar",
+        "12th pass jobs in anjar",
+        "jobs near me in anjar"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/mundra",
+      "type": "City",
+      "primary": "jobs in mundra",
+      "secondary": [
+        "factory jobs in mundra",
+        "port jobs in mundra",
+        "logistics jobs in mundra",
+        "mundra job openings",
+        "engineering jobs in mundra",
+        "technician jobs in mundra",
+        "office jobs in mundra"
+      ],
+      "longTail": [
+        "factory worker jobs in mundra",
+        "mundra job vacancy for freshers",
+        "iti jobs in mundra",
+        "diploma jobs in mundra",
+        "jobs near me in mundra",
+        "helper jobs in mundra"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/adipur",
+      "type": "City",
+      "primary": "jobs in adipur",
+      "secondary": [
+        "adipur job vacancy",
+        "private jobs in adipur",
+        "adipur job openings",
+        "sales jobs in adipur",
+        "teacher jobs in adipur"
+      ],
+      "longTail": [
+        "jobs in adipur kutch for freshers",
+        "latest jobs in adipur gandhidham",
+        "fresher jobs in adipur",
+        "12th pass jobs in adipur",
+        "jobs near me in adipur"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/mandvi",
+      "type": "City",
+      "primary": "jobs in mandvi",
+      "secondary": [
+        "mandvi job vacancy",
+        "hotel jobs in mandvi",
+        "mandvi job openings",
+        "resort jobs in mandvi",
+        "front office jobs in mandvi"
+      ],
+      "longTail": [
+        "jobs in mandvi kutch for freshers",
+        "tourism jobs in mandvi kutch",
+        "fresher jobs in mandvi",
+        "seasonal jobs in mandvi",
+        "jobs near me in mandvi"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/bhachau",
+      "type": "City",
+      "primary": "jobs in bhachau",
+      "secondary": [
+        "bhachau job vacancy",
+        "factory jobs in bhachau",
+        "bhachau job openings",
+        "driver jobs in bhachau",
+        "supervisor jobs in bhachau"
+      ],
+      "longTail": [
+        "private jobs in bhachau kutch",
+        "latest jobs in bhachau",
+        "fresher jobs in bhachau",
+        "helper jobs in bhachau",
+        "jobs near me in bhachau"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/jobs-in/rapar",
+      "type": "City",
+      "primary": "jobs in rapar",
+      "secondary": [
+        "rapar job vacancy",
+        "sales jobs in rapar",
+        "rapar job openings",
+        "driver jobs in rapar",
+        "helper jobs in rapar"
+      ],
+      "longTail": [
+        "jobs in rapar kutch",
+        "latest jobs in rapar gujarat",
+        "fresher jobs in rapar",
+        "12th pass jobs in rapar",
+        "jobs near me in rapar"
+      ],
+      "intent": "Commercial / local",
+      "content": "Unique local intro, industries, role links, live jobs, FAQs, nearby-city links.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog",
+      "type": "Blog index",
+      "primary": "kutch job search guides",
+      "secondary": [
+        "career advice kutch",
+        "job search tips gujarat"
+      ],
+      "longTail": [],
+      "intent": "Informational hub",
+      "content": "Index of guides; links down to city pages.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/latest-job-opportunities-in-kutch-gujarat",
+      "type": "Blog",
+      "primary": "how to find latest job opportunities in kutch",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "A practical guide to finding current job openings in Kutch, Gujarat: which towns hire, which roles are common, and how to apply without paying anyone.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/top-companies-hiring-in-bhuj",
+      "type": "Blog",
+      "primary": "which employers hire in bhuj",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "Bhuj has many kinds of employers, from schools and hospitals to showrooms and offices. Learn which sectors hire, and how to find who is hiring right now.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/how-freshers-can-find-jobs-in-gandhidham",
+      "type": "Blog",
+      "primary": "how freshers can find jobs in gandhidham",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "A step-by-step plan for freshers in Gandhidham: roles to target, skills employers ask for, how to write a first CV and how to approach interviews.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/top-10-career-opportunities-in-kutch",
+      "type": "Blog",
+      "primary": "career paths in kutch",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "Ten career paths that exist in Kutch today, from accounts and logistics to education, healthcare, hospitality and skilled trades, with notes on what each needs.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/private-jobs-in-bhuj-complete-job-search-guide",
+      "type": "Blog",
+      "primary": "how to find private jobs in bhuj",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "How to search for private-sector jobs in Bhuj: where to look, how to prepare your CV, how to follow up and how to avoid job scams.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/how-to-prepare-for-your-first-job-interview",
+      "type": "Blog",
+      "primary": "first job interview preparation",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "A practical checklist for a first interview: research, documents, common questions, what to wear and how to follow up.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/factory-and-industrial-jobs-in-mundra",
+      "type": "Blog",
+      "primary": "what to know before a factory job in mundra",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "What factory and industrial roles in Mundra involve: common job types, shifts, qualifications, safety and how to find current openings.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/accountant-jobs-in-gandhidham",
+      "type": "Blog",
+      "primary": "accountant job requirements in gandhidham",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "What accounts roles in Gandhidham involve, the skills employers ask for, and how to find and apply for accountant vacancies.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/it-and-computer-operator-jobs-in-kutch",
+      "type": "Blog",
+      "primary": "computer operator jobs in kutch",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "The types of IT and computer operator jobs found in Kutch, what skills they need, and how to start with little experience.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/best-career-options-after-graduation-in-gujarat",
+      "type": "Blog",
+      "primary": "career options after graduation in gujarat",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "Options after graduation in Gujarat: private jobs, government exams, professional courses, skill training and starting a business, with factors to weigh.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/how-to-create-a-professional-resume",
+      "type": "Blog",
+      "primary": "how to create a resume",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "A clear structure for a one-page resume that works for freshers and experienced candidates in Kutch, with common mistakes to avoid.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/job-interview-tips-for-freshers",
+      "type": "Blog",
+      "primary": "job interview tips for freshers",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "Twelve practical interview tips for freshers: preparation, body language, common questions, salary discussion and follow-up.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/how-to-find-hr-and-administration-jobs-in-bhuj",
+      "type": "Blog",
+      "primary": "how to find hr jobs in bhuj",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "HR and administration roles in Bhuj: what they involve, the skills needed, and a plan for finding and applying for them.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/employment-opportunities-in-the-kutch-industrial-sector",
+      "type": "Blog",
+      "primary": "kutch industrial sector jobs",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "An overview of the types of work in Kutch's industrial and port-linked sector, the skills in demand and how to find current openings.",
+      "searchVolume": "unverified"
+    },
+    {
+      "url": "/blog/how-employers-can-hire-local-candidates-in-kutch",
+      "type": "Blog",
+      "primary": "how to hire local candidates in kutch",
+      "secondary": [],
+      "longTail": [],
+      "intent": "Informational",
+      "content": "A practical guide for employers in Kutch: writing a clear job post, choosing where to advertise, screening candidates and making an offer.",
+      "searchVolume": "unverified"
+    }
+  ],
+  "unassigned": [
+    {
+      "keyword": "job placement agency in kutch",
+      "note": "No page targets this on purpose. Only add one if Kutch Business operates as a placement agency (see entity note in docs)."
+    },
+    {
+      "keyword": "recruitment agency in bhuj",
+      "note": "Same as above: verify the business model first, then create a real service page rather than a doorway."
+    },
+    {
+      "keyword": "job consultancy near bhuj",
+      "note": "Same as above. Handle through Google Business Profile once an eligible profile is confirmed."
+    }
+  ]
+}

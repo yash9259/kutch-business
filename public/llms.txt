@@ -6,10 +6,17 @@
 - [Home](https://www.kutchbusiness.com/): overview, popular searches, FAQs
 - [Browse jobs](https://www.kutchbusiness.com/jobs): latest approved job openings with salary, timings, qualification and vacancies
 - [Post a job](https://www.kutchbusiness.com/post-job): employer form to list a vacancy
+- [Find candidates](https://www.kutchbusiness.com/find-candidates): employers search job seekers in Kutch
 - [Jobs in Bhuj](https://www.kutchbusiness.com/jobs-in/bhuj)
 - [Jobs in Gandhidham](https://www.kutchbusiness.com/jobs-in/gandhidham)
 - [Jobs in Anjar](https://www.kutchbusiness.com/jobs-in/anjar)
+- [Jobs in Kutch (all towns)](https://www.kutchbusiness.com/jobs-in/kutch)
 - [Jobs in Mundra](https://www.kutchbusiness.com/jobs-in/mundra)
+- [Jobs in Adipur](https://www.kutchbusiness.com/jobs-in/adipur)
+- [Jobs in Mandvi](https://www.kutchbusiness.com/jobs-in/mandvi)
+- [Jobs in Bhachau](https://www.kutchbusiness.com/jobs-in/bhachau)
+- [Jobs in Rapar](https://www.kutchbusiness.com/jobs-in/rapar)
+- [Blog: job search and hiring guides](https://www.kutchbusiness.com/blog)
 
 ## Facts
 - Coverage: Kutch district (Bhuj, Gandhidham, Adipur, Anjar, Mundra, Mandvi, Bhachau, Rapar) and nearby locations

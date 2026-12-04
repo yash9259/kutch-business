@@ -9,8 +9,10 @@ import {
   FileSearch,
   Users,
   FileCheck2,
+  UserSearch,
   Bell,
   Settings,
+  Search,
   LogOut,
   Ellipsis,
 } from "lucide-react";
@@ -21,7 +23,9 @@ const links = [
   { to: "/admin/job-review", label: "Job Review", icon: FileSearch },
   { to: "/admin/candidates", label: "Candidates", icon: Users },
   { to: "/admin/applications", label: "Applications", icon: FileCheck2 },
+  { to: "/admin/job-seekers", label: "Job Seekers", icon: UserSearch },
   { to: "/admin/notifications", label: "Notifications", icon: Bell },
+  { to: "/admin/seo", label: "SEO Management", icon: Search },
   { to: "/admin/settings", label: "System Settings", icon: Settings },
 ];
 

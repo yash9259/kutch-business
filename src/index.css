@@ -104,3 +104,5 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+body { overflow-x: clip; }

@@ -6,49 +6,63 @@ Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /login
+Disallow: /register
 Disallow: /reset-password
 Disallow: /r/
 
-# AI / answer-engine crawlers (explicitly welcome for AEO / AIO visibility)
+# AI / answer-engine crawlers. Allowing them does not guarantee citations in AI answers; it only permits crawling.
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /r/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /r/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /r/
 
 Sitemap: https://www.kutchbusiness.com/sitemap.xml

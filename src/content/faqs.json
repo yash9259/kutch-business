@@ -1,0 +1,64 @@
+{
+  "home": [
+    {
+      "q": "What is Kutch Business?",
+      "a": "Kutch Business is a local job portal for Kutch, Gujarat. It connects job seekers with employers in Bhuj, Gandhidham, Anjar, Mundra, Mandvi and nearby towns, so people can find work close to home and businesses can hire local talent."
+    },
+    {
+      "q": "How do I find a job in Kutch on this website?",
+      "a": "Open the Browse Jobs page, search by job title or filter by city, then open a listing to see the salary, timings, qualification, vacancy and interview contact. You can apply directly with just your name and mobile number, no account needed."
+    },
+    {
+      "q": "How can an employer post a job?",
+      "a": "Go to the Post a Job page, fill in the company name, position, vacancies, gender preference, experience, qualification, salary, job timings, location, interview contact and responsibilities, then submit. Your listing goes live immediately and our team is notified instantly."
+    },
+    {
+      "q": "How long does it take for a posted job to appear?",
+      "a": "Immediately. Listings are published as soon as you submit them. You receive a confirmation email on the company email address you provide."
+    },
+    {
+      "q": "Which cities in Kutch do you cover?",
+      "a": "We list jobs across Kutch district, including Bhuj, Gandhidham, Adipur, Anjar, Mundra, Mandvi, Bhachau and Rapar, along with other nearby locations."
+    },
+    {
+      "q": "How can I contact Kutch Business?",
+      "a": "You can message us on WhatsApp at +91 87802 54591 or email kutchbusiness1@gmail.com."
+    }
+  ],
+  "postJob": [
+    {
+      "q": "How can an employer post a job?",
+      "a": "Go to the Post a Job page, fill in the company name, position, vacancies, gender preference, experience, qualification, salary, job timings, location, interview contact and responsibilities, then submit. Your listing goes live immediately and our team is notified instantly."
+    },
+    {
+      "q": "How long does it take for a posted job to appear?",
+      "a": "Immediately. Listings are published as soon as you submit them. You receive a confirmation email on the company email address you provide."
+    },
+    {
+      "q": "What details should I include in a job post?",
+      "a": "Add the exact position, number of vacancies, required experience and qualification, salary range, working hours, work location, a contact person and number for interviews, and a clear list of responsibilities. Complete posts attract better candidates."
+    },
+    {
+      "q": "How can I contact Kutch Business?",
+      "a": "You can message us on WhatsApp at +91 87802 54591 or email kutchbusiness1@gmail.com."
+    }
+  ],
+  "jobs": [
+    {
+      "q": "How do I find a job in Kutch on this website?",
+      "a": "Open the Browse Jobs page, search by job title or filter by city, then open a listing to see the salary, timings, qualification, vacancy and interview contact. You can apply directly with just your name and mobile number, no account needed."
+    },
+    {
+      "q": "Which cities in Kutch do you cover?",
+      "a": "We list jobs across Kutch district, including Bhuj, Gandhidham, Adipur, Anjar, Mundra, Mandvi, Bhachau and Rapar, along with other nearby locations."
+    },
+    {
+      "q": "Do I need an account to view jobs?",
+      "a": "No. Anyone can browse job listings and apply directly with just a name and mobile number. There is no registration or login for candidates."
+    },
+    {
+      "q": "How can I contact Kutch Business?",
+      "a": "You can message us on WhatsApp at +91 87802 54591 or email kutchbusiness1@gmail.com."
+    }
+  ]
+}
