@@ -11,6 +11,7 @@ const navLinks = [
   { to: "/", label: "Home" },
   { to: "/jobs", label: "Browse Jobs" },
   { to: "/find-candidates", label: "Find Candidates" },
+  { to: "/create-profile", label: "Add Profile" },
   { to: "/post-job", label: "Post a Job" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },

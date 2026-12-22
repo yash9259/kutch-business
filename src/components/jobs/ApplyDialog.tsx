@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -27,14 +26,7 @@ import { CANDIDATE_ACCOUNTS_ENABLED } from "@/lib/siteConfig";
 import { applyToJobAsGuest, normalizeIndianPhone } from "@/lib/candidateDashboard";
 import { sanitizeMobile, isValidMobile, MOBILE_ERROR } from "@/lib/phone";
 import { buildApplicationWhatsAppText, buildEmployerWhatsAppLink } from "@/lib/whatsapp";
-import {
-  SEEKER_CATEGORIES,
-  SEEKER_CITIES,
-  SEEKER_EXPERIENCE,
-  SEEKER_GENDERS,
-  SEEKER_JOB_TYPES,
-  saveSeekerProfileFromApplication,
-} from "@/lib/jobSeekers";
+import { SEEKER_CITIES } from "@/lib/jobSeekers";
 
 export interface ApplyTarget {
   id: string;
@@ -58,10 +50,6 @@ const ALLOWED_RESUME_TYPES = [
 
 const emptyForm = {
   name: "", phone: "", email: "", city: "", message: "",
-  // profile details (saved so other employers can find the candidate)
-  gender: "", age: "", desiredJob: "", category: "", qualification: "",
-  experience: "", skills: "", expectedSalary: "", jobType: "",
-  shareProfile: true,
 };
 
 const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
@@ -110,11 +98,6 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
       toast.error("Please select your city");
       return;
     }
-    if (form.age && (Number(form.age) < 14 || Number(form.age) > 70)) {
-      toast.error("Age must be between 14 and 70");
-      return;
-    }
-
     try {
       setIsSubmitting(true);
       const { resumeUrl } = await applyToJobAsGuest({
@@ -129,23 +112,6 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
         resume,
       });
 
-      // Save the profile too, so employers can find this candidate. Never blocks the application.
-      await saveSeekerProfileFromApplication({
-        fullName: form.name,
-        mobile: form.phone,
-        gender: form.gender,
-        age: form.age,
-        city: form.city,
-        desiredJob: form.desiredJob.trim() || job.position,
-        category: form.category,
-        qualification: form.qualification,
-        experience: form.experience,
-        skills: form.skills,
-        expectedSalary: form.expectedSalary,
-        jobType: form.jobType,
-        about: form.message,
-        consent: form.shareProfile,
-      });
       // Send the applicant's details to the job provider as a WhatsApp message.
       const link = buildEmployerWhatsAppLink(
         job.interviewContact,
@@ -158,10 +124,6 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
           email: form.email.trim(),
           city: form.city.trim(),
           message: form.message.trim(),
-          qualification: form.qualification.trim(),
-          experience: form.experience,
-          skills: form.skills.trim(),
-          expectedSalary: form.expectedSalary.trim(),
           resumeName: resume?.name,
           resumeUrl,
         }),
@@ -202,6 +164,11 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
                 </p>
               </div>
             )}
+            <Button asChild variant="outline" className="w-full">
+              <Link to="/create-profile" state={{ name: form.name, phone: form.phone, city: form.city }} onClick={close}>
+                Create your job profile so other employers can find you
+              </Link>
+            </Button>
             <Button variant={employerLink ? "outline" : "default"} onClick={close} className="mt-2">Done</Button>
           </div>
         ) : (
@@ -209,7 +176,7 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
             <DialogHeader>
               <DialogTitle>Apply for {job?.position}</DialogTitle>
               <DialogDescription>
-                {job?.companyName}. No account needed. Fill your details once: they go to this employer and your profile is saved for other employers.
+                {job?.companyName}. No account needed. Your details go to this employer.
               </DialogDescription>
             </DialogHeader>
 
@@ -261,103 +228,6 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
                   </Select>
                 </div>
               </div>
-              <div className="pt-2 border-t border-border">
-                <p className="text-sm font-semibold text-foreground">Your profile</p>
-                <p className="text-xs text-muted-foreground">Helps employers find you for other jobs too. All optional.</p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <Label>Gender</Label>
-                  <Select value={form.gender} onValueChange={(v) => setForm((f) => ({ ...f, gender: v }))}>
-                    <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      {SEEKER_GENDERS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="apply-age">Age</Label>
-                  <Input
-                    id="apply-age"
-                    className="mt-1.5"
-                    inputMode="numeric"
-                    placeholder="e.g. 24"
-                    value={form.age}
-                    onChange={(e) => setForm((f) => ({ ...f, age: e.target.value.replace(/\D/g, "").slice(0, 2) }))}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="apply-desired">Job you want</Label>
-                  <Input
-                    id="apply-desired"
-                    className="mt-1.5"
-                    placeholder={job?.position || "e.g. Accountant"}
-                    maxLength={80}
-                    value={form.desiredJob}
-                    onChange={(e) => setForm((f) => ({ ...f, desiredJob: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label>Job category</Label>
-                  <Select value={form.category} onValueChange={(v) => setForm((f) => ({ ...f, category: v }))}>
-                    <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      {SEEKER_CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="apply-qualification">Qualification</Label>
-                  <Input
-                    id="apply-qualification"
-                    className="mt-1.5"
-                    placeholder="e.g. 12th pass, B.Com, ITI"
-                    maxLength={80}
-                    value={form.qualification}
-                    onChange={(e) => setForm((f) => ({ ...f, qualification: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label>Experience</Label>
-                  <Select value={form.experience} onValueChange={(v) => setForm((f) => ({ ...f, experience: v }))}>
-                    <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      {SEEKER_EXPERIENCE.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="apply-skills">Skills</Label>
-                  <Input
-                    id="apply-skills"
-                    className="mt-1.5"
-                    placeholder="e.g. Tally, Excel, Driving"
-                    maxLength={200}
-                    value={form.skills}
-                    onChange={(e) => setForm((f) => ({ ...f, skills: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="apply-salary">Expected salary / month</Label>
-                  <Input
-                    id="apply-salary"
-                    className="mt-1.5"
-                    placeholder="e.g. 15000"
-                    maxLength={40}
-                    value={form.expectedSalary}
-                    onChange={(e) => setForm((f) => ({ ...f, expectedSalary: e.target.value }))}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label>Job type</Label>
-                  <Select value={form.jobType} onValueChange={(v) => setForm((f) => ({ ...f, jobType: v }))}>
-                    <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      {SEEKER_JOB_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
               <div>
                 <Label htmlFor="apply-message">Message (optional)</Label>
                 <Textarea
@@ -383,17 +253,6 @@ const ApplyDialog = ({ job, onClose }: ApplyDialogProps) => {
                 </label>
               </div>
             </div>
-
-            <label className="flex items-start gap-3 cursor-pointer">
-              <Checkbox
-                checked={form.shareProfile}
-                onCheckedChange={(v) => setForm((f) => ({ ...f, shareProfile: v === true }))}
-                className="mt-0.5"
-              />
-              <span className="text-xs text-muted-foreground leading-relaxed">
-                Show my profile (name, city, job details and mobile number) to other employers on Kutch Business so they can contact me about jobs.
-              </span>
-            </label>
 
             <DialogFooter className="gap-2 sm:gap-2 sm:items-center">
               {CANDIDATE_ACCOUNTS_ENABLED && (

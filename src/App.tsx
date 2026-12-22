@@ -19,6 +19,7 @@ import { initAnalytics, trackPageView } from "@/lib/analytics";
 const Register = lazy(() => import("./pages/Register"));
 const Login = lazy(() => import("./pages/Login"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const CreateProfile = lazy(() => import("./pages/CreateProfile"));
 const FindCandidates = lazy(() => import("./pages/FindCandidates"));
 const About = lazy(() => import("./pages/About"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -97,7 +98,7 @@ const App = () => {
             )}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/post-job" element={<PostJob />} />
-            <Route path="/create-profile" element={<Navigate to="/jobs" replace />} />
+            <Route path="/create-profile" element={<CreateProfile />} />
             <Route path="/find-candidates" element={<FindCandidates />} />
             <Route path="/r/:file" element={<ResumeViewer />} />
 

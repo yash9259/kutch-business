@@ -110,22 +110,6 @@ export const submitSeekerProfile = async (input: SeekerProfileInput): Promise<vo
   }
 };
 
-/**
- * Used by the apply form: saves the applicant's profile so employers can find them later.
- * Never throws (the job application must not fail because of this). Returns true if a new
- * profile was created; false if skipped, already existing, or on any error.
- */
-export const saveSeekerProfileFromApplication = async (input: SeekerProfileInput): Promise<boolean> => {
-  if (!input.consent) return false;
-  try {
-    await submitSeekerProfile(input);
-    return true;
-  } catch (error) {
-    console.warn("Seeker profile not saved:", error);
-    return false;
-  }
-};
-
 export interface SeekerSearch {
   keyword?: string;
   city?: string;

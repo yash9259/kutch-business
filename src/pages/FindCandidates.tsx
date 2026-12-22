@@ -203,9 +203,9 @@ const FindCandidates = () => {
 
         <div className="mt-14 rounded-2xl border border-border bg-card p-6 sm:p-8 text-center">
           <h2 className="text-lg font-bold text-foreground mb-1">Need a job yourself?</h2>
-          <p className="text-sm text-muted-foreground mb-4">Apply to any job. Your details are saved as a profile so other employers can find you too.</p>
+          <p className="text-sm text-muted-foreground mb-4">Add your profile so employers can find you and contact you.</p>
           <Button asChild>
-            <Link to="/jobs"><Briefcase className="h-4 w-4 mr-2" />Browse &amp; Apply for Jobs</Link>
+            <Link to="/create-profile"><Briefcase className="h-4 w-4 mr-2" />Create your job profile</Link>
           </Button>
         </div>
       </div>
